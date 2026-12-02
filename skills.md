@@ -221,3 +221,55 @@ Include a concise title, in-scope asset, revision and file references, expected 
 - **Review** — Map trust boundaries and distinguish hypotheses from evidence.
 - **Verify** — Record a baseline, positive control, negative control, revision and environment.
 - **Assess impact** — Separate demonstrated behavior, supported reach and unresolved assumptions. [Academy topic](https://portswigger.net/web-security/essential-skills)
+
+## CyLab Security Academy learning guides
+
+These six classroom guides add shell, cryptography, evidence handling, and native-code review skills to the web security material above. The checks below translate their concepts into defensive repository review and local regression testing. [CyLab educator guides](https://cylabacademy.org/educators.html#learning-guides) · [CyLab CTF Primer](https://primer.cylabacademy.org/)
+
+### General Skills
+
+Shell, file handling, and interpreting command output. [CyLab guide (PDF)](https://cylabacademy.org/learning_guides/Book-1-General-Skills.pdf)
+
+- **Review** — Trace CLI arguments, environment variables, working directories, and file paths through shell wrappers and CI jobs. Check inherited credentials and subprocess permissions.
+- **Verify** — Use a temporary directory, synthetic configuration, and a stub process runner. Assert the expected exit status, output, and file changes, including that an invalid configuration causes no writes.
+- **Assess impact** — Which identities run the script and what files, credentials, or services they can access.
+
+### Cryptography
+
+Classical ciphers, encoding, XOR, RSA, and side-channel concepts. [CyLab guide (PDF)](https://cylabacademy.org/learning_guides/Book-2-Cryptography.pdf)
+
+- **Review** — Identify encoding used as protection, custom cryptographic constructions, weak randomness, unsafe key storage, and missing integrity checks. Check which library and configuration the deployed code uses.
+- **Verify** — Use published test vectors and ephemeral keys to verify the intended algorithm. Assert that a verifier rejects modified data and that the application enforces key and nonce requirements.
+- **Assess impact** — What the primitive protects, where keys are reused, and whether failure affects confidentiality, integrity, or identity.
+
+### Web Exploitation
+
+HTTP requests and responses, cookies, SQL injection, and cross-site scripting. [CyLab guide (PDF)](https://cylabacademy.org/learning_guides/Book-3-Web-Exploitation.pdf)
+
+- **Review** — Trace security decisions through the route, middleware, storage, and rendering layers. Review cookie settings along with server-side session and authorization checks.
+- **Verify** — Exercise a local handler with synthetic accounts and records. Compare permitted and denied requests and assert response content, session changes, and persistent state.
+- **Assess impact** — Which roles, sessions, or records are affected and what browser or deployment assumptions apply. Use the PortSwigger sections above for individual web topics.
+
+### Forensics
+
+File formats, metadata, steganography, and packet analysis. [CyLab guide (PDF)](https://cylabacademy.org/learning_guides/Book-4-Forensics.pdf)
+
+- **Review** — Check build outputs, exports, images, logs, and diagnostic captures for sensitive material. Inspect both rendered content and structured metadata.
+- **Verify** — Use sample artifacts seeded with synthetic markers. Assert that sensitive fields are removed from the exported bytes and that required fields remain intact. Record artifact hashes and tool versions when comparing builds.
+- **Assess impact** — Who can obtain the artifacts, how long copies persist, and which data classes are exposed.
+
+### Binary Exploitation
+
+Memory layout, buffer bounds, and control-flow concepts. [CyLab guide (PDF)](https://cylabacademy.org/learning_guides/Book-5-Binary-Exploitation.pdf)
+
+- **Review** — Review native components and bindings for unchecked lengths, integer conversions, unsafe copies, and ownership errors. Map each native entry point to the application or service that calls it.
+- **Verify** — In an isolated build, run available sanitizer checks with ordinary boundary fixtures and report the diagnostic, stack location, and build settings.
+- **Assess impact** — Whether the affected path ships and is reachable, and whether the evidence establishes a crash, memory safety violation, or another consequence. Wider claims require separate evidence.
+
+### Reversing
+
+Disassembly, decompilation, and inspection of compiled programs. [CyLab guide (PDF)](https://cylabacademy.org/learning_guides/Book-6-Reversing.pdf)
+
+- **Review** — For binaries in scope, connect build provenance and architecture to the artifact. Compare behavior to the documented trust boundary, and corroborate decompiler output with surrounding code or runtime observations.
+- **Verify** — Use local fixtures to compare expected and observed behavior at an exported interface. Record the artifact hash and build version so results stay tied to the inspected binary.
+- **Assess impact** — Which shipped versions and platforms are affected, and whether the behavior influences a server-side security decision or is confined to the client.
